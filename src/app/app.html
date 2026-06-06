@@ -1,0 +1,77 @@
+<div class="container">
+
+  <div class="form-card">
+
+    <h1>🎓 User Registration Form</h1>
+
+    <label>Name</label>
+    <input
+      type="text"
+      [(ngModel)]="user.name"
+      placeholder="Enter your name">
+
+    <label>Email</label>
+    <input
+      type="email"
+      [(ngModel)]="user.email"
+      placeholder="Enter your email">
+
+    <label>Age</label>
+    <input
+      type="number"
+      [(ngModel)]="user.age"
+      placeholder="Enter your age">
+
+    <label>Course</label>
+
+    <select [(ngModel)]="user.course">
+
+      <option value="">Select Course</option>
+
+      <option>MCA</option>
+      <option>MBA</option>
+      <option>BCA</option>
+      <option>B.Tech</option>
+
+    </select>
+
+    <button (click)="register()">
+      Register
+    </button>
+
+    <button class="reset-btn"
+            (click)="clearForm()">
+      Reset
+    </button>
+
+  </div>
+
+  <div class="preview-card">
+
+    <h2>📋 Live Preview</h2>
+
+    <p><strong>Name:</strong> {{user.name}}</p>
+
+    <p><strong>Email:</strong> {{user.email}}</p>
+
+    <p><strong>Age:</strong> {{user.age}}</p>
+
+    <p><strong>Course:</strong> {{user.course}}</p>
+
+  </div>
+
+  <div class="success-card" *ngIf="submitted">
+
+    <h2>✅ Registration Successful</h2>
+
+    <p>Name: {{user.name}}</p>
+
+    <p>Email: {{user.email}}</p>
+
+    <p>Age: {{user.age}}</p>
+
+    <p>Course: {{user.course}}</p>
+
+  </div>
+
+</div>
